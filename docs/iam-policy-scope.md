@@ -2,7 +2,7 @@
 
 The [starting policy](images/01-wide-s3-policy-scope.png) allowed every S3 action. I narrowed it to object reads and writes in the lab bucket. The [attachments](images/02-iam-policy-attachments.png) show a second policy on the same identity.
 
-I would test these cases against disposable objects in an isolated lab. The expected decisions below assume no other grants or explicit denies.
+These proposed tests use disposable objects in an isolated lab. The expected results assume no other grants or explicit denies.
 
 | Request | Expected decision | Reason |
 | --- | --- | --- |
@@ -11,4 +11,4 @@ I would test these cases against disposable objects in an isolated lab. The expe
 | List the bucket | Deny | Listing requires a bucket-level permission. |
 | Get an object from a second lab bucket | Deny | Its path is outside the grant. |
 
-These are proposed checks. An unexpected decision would lead me to review the identity's other grants, bucket policies and applicable restrictions.
+If a result differs, check the identity's other grants, bucket policies and applicable restrictions.

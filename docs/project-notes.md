@@ -2,10 +2,12 @@
 
 I exported CloudTrail management events and configured a metric filter for failed console sign-ins. I also narrowed a test user's inline S3 policy and later removed the test user and access key.
 
-## Triage
+## Three failures, but how many users?
 
-Three failures could come from one user or three different users. I would group the events by identity and source, then look beyond the alarm window for a success. A user disputing that success would change my response from troubleshooting to escalation.
+The alarm counts events across the account. One person mistyping a password three times and three people each failing once produce the same count. The matching CloudTrail events show which identities and source addresses contributed.
 
-## Two separate checks
+A successful sign-in just after the five-minute window can change the decision. If the account owner disputes that success, escalate it as a suspected compromise.
 
-I saw no GuardDuty finding while observing the lab. I would first check the detector's region, status and observation period. For the custom CloudWatch alarm I would follow a matching event through the metric and alarm history. Neither the presence of a filter nor silence from GuardDuty confirms an alert path is active.
+## Checking the two signals
+
+I saw no GuardDuty finding during the lab. GuardDuty has its own detector, Region and observation period. To verify the CloudWatch alarm, match the failed sign-in in the log group to a metric increment, then compare that period's count with the alarm history.

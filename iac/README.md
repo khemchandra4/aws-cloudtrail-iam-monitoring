@@ -8,9 +8,13 @@ The alarm uses a five-minute period, one evaluation period, and a default thresh
 
 The configuration creates a customer-managed KMS key with automatic rotation, an encrypted SNS topic and topic policy, an optional email subscription, a metric filter, and an alarm. KMS keys, KMS requests, CloudWatch logs, metrics and alarms, and SNS usage can incur charges. An email endpoint supplied through `alert_email` can appear in Terraform state. An empty value creates no subscription.
 
-The alarm and SNS topic must be in the same region. Because sign-in events can originate in different Regions, confirm that the selected log group receives `ConsoleLogin` events for each sign-in path. The key and topic policies constrain CloudWatch publishing to the current account and constructed alarm ARN, but actual authorization also depends on the deployed policies and environment. Review the generated plan and permissions in the target account.
+## Deployment constraints
 
-Before deploying multiple instances in one account/region, note that the example currently hardcodes `ConsoleLoginFailureAlarm`, `ConsoleLoginFailures`, and the `SOCLab` namespace rather than prefixing them with `var.name_prefix`, and relies on the default 30-day KMS key deletion window. For tighter defense-in-depth, you can also add `$.eventSource = "signin.amazonaws.com"` to the metric filter pattern and validate that `failure_threshold` is a whole integer.
+- Use the same Region for the alarm and SNS topic. Check that the selected log group receives `ConsoleLogin` events from each sign-in path.
+- The key and topic policies restrict CloudWatch publishing to this account and alarm ARN. Review the generated plan and the permissions in the target account.
+- `name_prefix` changes the SNS topic name. The alarm `ConsoleLoginFailureAlarm`, filter `ConsoleLoginFailures` and metric namespace `SOCLab` stay fixed. Multiple deployments in one account and Region can conflict.
+- Use a whole number for `failure_threshold`. The filter matches the event name and failure result. To restrict it to AWS sign-in events, include `$.eventSource = "signin.amazonaws.com"` in the pattern.
+- The KMS key uses the default 30-day deletion window.
 
 ## Local checks
 
