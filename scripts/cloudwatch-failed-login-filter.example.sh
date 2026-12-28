@@ -3,7 +3,7 @@ set -euo pipefail
 : "${CLOUDTRAIL_LOG_GROUP:?Provide the CloudTrail log group}"
 : "${AWS_REGION:?Provide the alarm region}"
 : "${SNS_TOPIC_ARN:?Provide the notification topic}"
-[[ $SNS_TOPIC_ARN == arn:*:sns:"$AWS_REGION":* ]] || { echo "Check the SNS topic region" >&2; exit 1; }
+[[ $SNS_TOPIC_ARN =~ ^arn:aws[a-z-]*:sns:${AWS_REGION}:[0-9]{12}:[A-Za-z0-9._-]+$ ]] || { echo "Check the SNS topic ARN and region" >&2; exit 1; }
 
 aws logs put-metric-filter \
   --log-group-name "$CLOUDTRAIL_LOG_GROUP" \
@@ -14,6 +14,7 @@ aws logs put-metric-filter \
 
 aws cloudwatch put-metric-alarm \
   --alarm-name 'ConsoleLoginFailureAlarm' \
+  --alarm-description 'Alert on three or more failed IAM ConsoleLogin events in five minutes.' \
   --metric-name 'ConsoleLoginFailureCount' \
   --namespace 'SOCLab' \
   --statistic Sum \
