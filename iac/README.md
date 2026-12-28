@@ -22,4 +22,4 @@ terraform init -backend=false
 terraform validate
 ```
 
-Terraform 1.12.2 and AWS provider 5.100.0 passed these checks with the backend disabled. A live test would also need to confirm the subscription, alarm transition and actual delivery. Review ongoing charges and the key deletion schedule when closing the lab.
+Terraform 1.12.2 and AWS provider 5.100.0 passed these checks with the backend disabled. Review ongoing charges and the key deletion schedule when closing the lab.

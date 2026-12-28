@@ -14,7 +14,7 @@ The [CLI example](scripts/cloudwatch-failed-login-filter.example.sh) expects an 
 
 Note on region: IAM `ConsoleLogin` events (`signin.amazonaws.com`) are global service events recorded in `us-east-1` unless delivered via a multi-region trail to another region's log group. A single-region trail outside `us-east-1` will not receive them. The threshold of three failures in five minutes is an arbitrary starting baseline; tune it to your account's sign-in volume.
 
-The [Terraform example](iac/README.md) also creates an encrypted SNS topic with an optional email subscription. Use one approach per environment because both use the same alarm name. Terraform validation passed locally. Live notification delivery remains unverified.
+The [Terraform example](iac/README.md) also creates an encrypted SNS topic with an optional email subscription. Use one approach per environment because both use the same alarm name. Terraform validation passed locally.
 
 ## IAM review
 

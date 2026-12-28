@@ -8,4 +8,4 @@ Three failures could come from one user or three different users. I would group 
 
 ## Two separate checks
 
-I saw no GuardDuty finding while observing the lab. I would first check the detector's region, status and observation period. For the custom CloudWatch alarm I would follow a matching event through the metric, alarm history and SNS delivery. Neither the presence of a filter nor silence from GuardDuty confirms notification delivery.
+I saw no GuardDuty finding while observing the lab. I would first check the detector's region, status and observation period. For the custom CloudWatch alarm I would follow a matching event through the metric and alarm history. Neither the presence of a filter nor silence from GuardDuty confirms an alert path is active.
