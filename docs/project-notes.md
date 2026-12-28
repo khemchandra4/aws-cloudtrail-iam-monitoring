@@ -1,6 +1,6 @@
 # What the alarm tells me
 
-I exported CloudTrail management events and configured a metric filter for failed console sign-ins. I also narrowed a test user's inline S3 policy and later removed the test user and access key. (No Security Hub findings export is included in this repository.)
+I exported CloudTrail management events and configured a metric filter for failed console sign-ins. I also narrowed a test user's inline S3 policy and later removed the test user and access key.
 
 ## Triage
 
