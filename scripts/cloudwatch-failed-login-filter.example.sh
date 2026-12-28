@@ -14,7 +14,7 @@ aws logs put-metric-filter \
 
 aws cloudwatch put-metric-alarm \
   --alarm-name 'ConsoleLoginFailureAlarm' \
-  --alarm-description 'Alert on three or more failed IAM ConsoleLogin events in five minutes.' \
+  --alarm-description 'Alert on three or more failed AWS ConsoleLogin events in five minutes.' \
   --metric-name 'ConsoleLoginFailureCount' \
   --namespace 'SOCLab' \
   --statistic Sum \
