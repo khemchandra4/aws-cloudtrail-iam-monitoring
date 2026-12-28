@@ -12,7 +12,7 @@ The filter matches events with `eventName` set to `ConsoleLogin` and `responseEl
 
 The [CLI example](scripts/cloudwatch-failed-login-filter.example.sh) expects an existing CloudTrail log group and an SNS topic in the same region. Set `CLOUDTRAIL_LOG_GROUP`, `AWS_REGION` and `SNS_TOPIC_ARN` in the environment. Running it creates or updates a filter and alarm.
 
-Note on region: IAM `ConsoleLogin` events (`signin.amazonaws.com`) are global service events recorded in `us-east-1` unless delivered via a multi-region trail to another region's log group. A single-region trail outside `us-east-1` will not receive them. The threshold of three failures in five minutes is an arbitrary starting baseline; tune it to your account's sign-in volume.
+The [Region recorded for a console sign-in](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-event-reference-aws-console-sign-in-events.html) depends on the identity and sign-in endpoint. Confirm that the target log group receives `ConsoleLogin` events for the sign-in paths you use. The filter counts failures across identities. Tune the three-failure threshold to the account's usual volume.
 
 The [Terraform example](iac/README.md) also creates an encrypted SNS topic with an optional email subscription. Use one approach per environment because both use the same alarm name. Terraform validation passed locally.
 
@@ -24,7 +24,7 @@ The test identity's inline policy granted `s3:*` on `*`. The screenshot below ca
 
 ![Policies attached to the identity, including AWSCloudTrail_FullAccess and the inline S3 policy](docs/images/02-iam-policy-attachments.png)
 
-A separate `AWSCloudTrail_FullAccess` policy remained attached. In a production account, that managed policy is a higher-risk finding than the broad inline S3 policy because it permits actions such as `cloudtrail:StopLogging`, `DeleteTrail`, and `UpdateTrail` that can disable or alter audit logging.
+A separate `AWSCloudTrail_FullAccess` policy remained attached. I flagged it separately because it permits actions such as `cloudtrail:StopLogging`, `DeleteTrail`, and `UpdateTrail` that can disable or alter audit logging.
 
 I narrowed the inline policy to two object operations in one lab bucket. Below is the complete replacement policy document with the bucket name represented by a placeholder.
 

@@ -41,7 +41,7 @@ variable "failure_threshold" {
 }
 
 variable "name_prefix" {
-  description = "Prefix applied to alarm and SNS resources."
+  description = "Prefix for the SNS topic name."
   type        = string
   default     = "soc-lab"
 }
